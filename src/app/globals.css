@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Brand accents (light + dark) */
+:root {
+  --accent: #4f46e5; /* indigo-600 */
+  --accent-2: #06b6d4; /* cyan-500 */
+}
+
+.dark {
+  --accent: #a5b4fc; /* indigo-300 */
+  --accent-2: #22d3ee; /* cyan-400 */
+}
+
+/* Ensure smooth scrolling for in-page nav */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better defaults */
+body {
+  min-height: 100svh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle selection */
+::selection {
+  background: color-mix(in oklab, CanvasText 20%, transparent);
+}
+
+.page-shell {
+  position: relative;
+  margin-inline: auto;
+  max-width: 1280px;
+  padding-inline: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .page-shell {
+    padding-inline: 1rem;
+  }
+}
+
+/* Premium-ish background without images */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(79, 70, 229, 0.14), transparent 24%),
+    radial-gradient(circle at 70% 12%, rgba(6, 182, 212, 0.12), transparent 20%),
+    radial-gradient(circle at 50% 80%, rgba(15, 23, 42, 0.05), transparent 30%);
+}
+
+.hero-accent {
+  background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.14), transparent 42%);
+}
+
+.section-panel {
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+}
+
+.dark .section-panel {
+  background-image: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(15,23,42,0.82));
+}
+
