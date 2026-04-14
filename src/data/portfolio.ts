@@ -16,10 +16,10 @@ export const SITE = {
   title: "Data Engineer | Aspiring Data Scientist | AI Enthusiast",
   location: "Gurugram, India",
   email: "ankiphr09@gmail.com",
-  profileImage: "/profile.jpg",
+  profileImage: "/profile%20pic/ankit.jpg",
   links: {
-    linkedin: "https://linkedin.com/in/pachauriankit",
-    github: "https://github.com/",
+    linkedin: "https://www.linkedin.com/in/pachauriankit",
+    github: "https://github.com/ankiphr09",
     email: "mailto:ankiphr09@gmail.com",
     resume: "/resume.pdf"
   }

@@ -1,12 +1,15 @@
 ﻿"use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { METRICS, SECTION_IDS, SITE } from "@/data/portfolio";
+import { METRICS, PROJECTS, SECTION_IDS, SITE } from "@/data/portfolio";
 
 export function HeroSection() {
+  const featuredProject = PROJECTS.find((project) => project.featured) ?? PROJECTS[0];
+
   return (
     <section className="relative overflow-hidden py-16 sm:py-24">
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[420px] bg-gradient-to-b from-indigo-100/80 via-cyan-100/40 to-transparent blur-3xl dark:from-indigo-500/15 dark:via-cyan-400/10" />
@@ -15,9 +18,19 @@ export function HeroSection() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)] items-center">
           <div className="relative">
-            <div className="mb-8 flex items-center gap-3 text-sm uppercase tracking-[0.28em] text-zinc-500 dark:text-zinc-400">
-              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]" />
-              Portfolio
+            <div className="mb-8 flex items-center gap-4">
+              <div className="relative h-24 w-24 overflow-hidden rounded-full border border-zinc-200 bg-white/80 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/40">
+                <Image
+                  src={SITE.profileImage}
+                  alt={`${SITE.name} profile`}
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <div className="text-sm uppercase tracking-[0.28em] text-zinc-500 dark:text-zinc-400">
+                Portfolio
+              </div>
             </div>
 
             <motion.h1
@@ -92,7 +105,7 @@ export function HeroSection() {
               <div className="flex items-center justify-between gap-4 rounded-3xl bg-zinc-950 p-5 text-white shadow-lg">
                 <div>
                   <p className="text-sm uppercase tracking-[0.22em] text-zinc-400">Featured project</p>
-                  <h2 className="mt-2 text-2xl font-semibold">YMovies recommendation</h2>
+                  <h2 className="mt-2 text-2xl font-semibold">{featuredProject.title}</h2>
                 </div>
                 <span className="rounded-2xl bg-white/10 px-3 py-2 text-xs uppercase tracking-[0.2em] text-zinc-200">
                   01
@@ -101,28 +114,21 @@ export function HeroSection() {
 
               <div className="mt-6 rounded-[2rem] border border-zinc-200/60 bg-zinc-950 p-8 text-white shadow-inner dark:border-zinc-700">
                 <div className="flex items-center justify-between gap-3 text-sm text-cyan-300">
-                  <span>Movie discovery platform</span>
-                  <span>Web</span>
+                  <span>{featuredProject.title}</span>
+                  <span>Project</span>
                 </div>
-                <div className="mt-6 grid gap-4">
+                <div className="mt-6 space-y-4">
                   <div className="rounded-3xl bg-white/10 p-4 text-sm leading-6">
-                    Discover your next favorite movie with a fast recommendation flow.
+                    {featuredProject.problem}
                   </div>
                   <div className="rounded-3xl bg-white/10 p-4 text-sm leading-6">
-                    Dark interface, quick cards, and clean content hierarchy.
+                    {featuredProject.impact}
                   </div>
                 </div>
               </div>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {[
-                  "Spark",
-                  "Kafka",
-                  "Airflow",
-                  "AWS",
-                  "Python",
-                  "SQL",
-                ].map((skill) => (
+                {featuredProject.tech.slice(0, 6).map((skill) => (
                   <span
                     key={skill}
                     className="inline-flex items-center justify-center rounded-2xl bg-zinc-100 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-800 dark:bg-white/10 dark:text-zinc-100"
